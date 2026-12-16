@@ -20,15 +20,9 @@ I’m studying Information and Communication Engineering in Darmstadt. Before ro
 
 For the CARISSMA camera team, I tracked sharpness, brightness, contrast and entropy. A sharper image alone couldn’t tell me whether the detector could read a marker. I compared both results over the same time intervals.
 
-```mermaid
-flowchart LR
-    A[Camera frames] --> B[Match timestamps]
-    C[Rainfall readings] --> B
-    B --> D[OpenCV metrics]
-    B --> E[AprilTag detection]
-    D --> F[InfluxDB and Grafana]
-    E --> F
-```
+1. **Synchronize** · Match camera frames to disdrometer readings using ROS timestamps.
+2. **Measure** · Calculate four image metrics in OpenCV and check AprilTag detection.
+3. **Inspect** · Compare the time series in Grafana and return to the original frames when detection changes.
 
 ## Electronics and circuit design
 
